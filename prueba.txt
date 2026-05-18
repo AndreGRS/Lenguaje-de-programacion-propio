@@ -1,0 +1,180 @@
+int edad;
+int contador;
+int resultado;
+int maximo;
+int minimo;
+int suma;
+int diferencia;
+int producto;
+int cociente;
+int temporal;
+
+double precio;
+double descuento;
+double total;
+double promedio;
+double pi;
+double radio;
+double area;
+
+short bandera;
+short nivel;
+short paso;
+
+long poblacion;
+long distancia;
+long capacidad;
+
+string nombre;
+string mensaje;
+string categoria;
+
+edad = 25;
+contador = 0;
+resultado = 0;
+maximo = 100;
+minimo = 1;
+
+precio = 199.99;
+descuento = 15.50;
+pi = 3.14;
+radio = 5.0;
+
+bandera = 1;
+nivel = 3;
+paso = 2;
+
+poblacion = 8000000;
+distancia = 384400;
+capacidad = 1000000;
+
+nombre = "Gael";
+mensaje = "Hola mundo";
+categoria = "Premium";
+
+suma = edad + minimo;
+diferencia = maximo - edad;
+producto = nivel * paso;
+cociente = maximo / nivel;
+
+resultado = edad + maximo * 2 - minimo;
+
+temporal = (edad + maximo) * (nivel - paso);
+
+total = precio - descuento;
+area = pi * radio * radio;
+promedio = total + area;
+
+out(suma);
+out(diferencia);
+out(producto);
+out(cociente);
+out(resultado);
+out(temporal);
+out(total);
+out(area);
+out(promedio);
+
+read(edad);
+read(precio);
+read(contador);
+
+if(edad > 18){
+    out(edad);
+    out(nombre);
+}
+
+if(precio >= 100.0){
+    out(precio);
+    out(total);
+}
+
+if(resultado == 100){
+    out(resultado);
+}
+
+if(resultado != 0){
+    out(resultado);
+    out(temporal);
+}
+
+if(nivel <= 5){
+    out(nivel);
+    out(paso);
+}
+
+if(minimo < maximo){
+    suma = minimo + maximo;
+    out(suma);
+}
+
+while(contador < 10){
+    contador = contador + 1;
+    out(contador);
+}
+
+while(maximo > 50){
+    maximo = maximo - 5;
+    out(maximo);
+}
+
+while(nivel <= 10){
+    nivel = nivel + paso;
+    resultado = nivel * paso;
+    out(resultado);
+}
+
+while(precio > 50.0){
+    precio = precio - descuento;
+    out(precio);
+}
+
+procedure calcularSuma(){
+    suma = edad + contador;
+    out(suma);
+    out(resultado);
+}
+
+procedure calcularProducto(){
+    producto = nivel * paso;
+    temporal = producto + suma;
+    out(producto);
+    out(temporal);
+}
+
+procedure mostrarDatos(){
+    out(edad);
+    out(precio);
+    out(total);
+    out(area);
+    out(suma);
+    out(resultado);
+}
+
+procedure actualizarContador(){
+    contador = contador + 1;
+    if(contador > 5){
+        out(contador);
+    }
+    while(paso < nivel){
+        paso = paso + 1;
+        out(paso);
+    }
+}
+
+procedure calcularArea(){
+    radio = radio + 1.0;
+    area = pi * radio * radio;
+    out(radio);
+    out(area);
+}
+
+resultado = (edad + contador) * nivel - (maximo - minimo) * paso;
+out(resultado);
+
+promedio = (precio + total + descuento) * 2.0;
+out(promedio);
+
+out(poblacion);
+out(distancia);
+out(capacidad);

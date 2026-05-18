@@ -1,0 +1,978 @@
+Terminals unused in grammar
+
+    CADENA
+    COMA
+
+
+Grammar
+
+    0 $accept: programa $end
+
+    1 programa: lista_instrucciones
+
+    2 lista_instrucciones: lista_instrucciones instruccion
+    3                    | instruccion
+
+    4 instruccion: declaracion
+    5            | asignacion
+    6            | lectura
+    7            | salida
+    8            | condicional
+    9            | ciclo_while
+   10            | procedimiento
+
+   11 declaracion: TIPO_DATO IDENTIFICADOR FIN_INSTRUCCION
+
+   12 asignacion: IDENTIFICADOR IGUAL expresion FIN_INSTRUCCION
+
+   13 lectura: READ PAREN_ABRE IDENTIFICADOR PAREN_CIERRA FIN_INSTRUCCION
+
+   14 salida: OUT PAREN_ABRE expresion PAREN_CIERRA FIN_INSTRUCCION
+
+   15 $@1: ε
+
+   16 condicional: IF PAREN_ABRE condicion PAREN_CIERRA $@1 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+   17 $@2: ε
+
+   18 $@3: ε
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+   20 $@4: ε
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 PAREN_ABRE PAREN_CIERRA LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+   22 $@5: ε
+
+   23 condicion: expresion $@5 COMPARADOR expresion
+
+   24 expresion: termino
+
+   25 $@6: ε
+
+   26 expresion: expresion $@6 MAS termino
+
+   27 $@7: ε
+
+   28 expresion: expresion $@7 MENOS termino
+
+   29 termino: factor
+
+   30 $@8: ε
+
+   31 termino: termino $@8 MULT factor
+
+   32 $@9: ε
+
+   33 termino: termino $@9 DIV factor
+
+   34 factor: NUMERO
+   35       | IDENTIFICADOR
+   36       | PAREN_ABRE expresion PAREN_CIERRA
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    IDENTIFICADOR <str> (258) 11 12 13 21 35
+    NUMERO <str> (259) 34
+    CADENA <str> (260)
+    TIPO_DATO <str> (261) 11
+    COMPARADOR <str> (262) 23
+    READ (263) 13
+    OUT (264) 14
+    IF (265) 16
+    WHILE (266) 19
+    PROCEDURE (267) 21
+    COMA (268)
+    MAS (269) 26
+    MENOS (270) 28
+    MULT (271) 31
+    DIV (272) 33
+    IGUAL (273) 12
+    PAREN_ABRE (274) 13 14 16 19 21 36
+    PAREN_CIERRA (275) 13 14 16 19 21 36
+    LLAVE_ABRE (276) 16 19 21
+    LLAVE_CIERRA (277) 16 19 21
+    FIN_INSTRUCCION (278) 11 12 13 14
+
+
+Nonterminals, with rules where they appear
+
+    $accept (24)
+        on left: 0
+    programa (25)
+        on left: 1
+        on right: 0
+    lista_instrucciones (26)
+        on left: 2 3
+        on right: 1 2 16 19 21
+    instruccion (27)
+        on left: 4 5 6 7 8 9 10
+        on right: 2 3
+    declaracion (28)
+        on left: 11
+        on right: 4
+    asignacion (29)
+        on left: 12
+        on right: 5
+    lectura (30)
+        on left: 13
+        on right: 6
+    salida (31)
+        on left: 14
+        on right: 7
+    condicional (32)
+        on left: 16
+        on right: 8
+    $@1 (33)
+        on left: 15
+        on right: 16
+    ciclo_while (34)
+        on left: 19
+        on right: 9
+    $@2 (35)
+        on left: 17
+        on right: 19
+    $@3 (36)
+        on left: 18
+        on right: 19
+    procedimiento (37)
+        on left: 21
+        on right: 10
+    $@4 (38)
+        on left: 20
+        on right: 21
+    condicion <str> (39)
+        on left: 23
+        on right: 16 19
+    $@5 (40)
+        on left: 22
+        on right: 23
+    expresion <str> (41)
+        on left: 24 26 28
+        on right: 12 14 23 26 28 36
+    $@6 (42)
+        on left: 25
+        on right: 26
+    $@7 (43)
+        on left: 27
+        on right: 28
+    termino <str> (44)
+        on left: 29 31 33
+        on right: 24 26 28 31 33
+    $@8 (45)
+        on left: 30
+        on right: 31
+    $@9 (46)
+        on left: 32
+        on right: 33
+    factor <str> (47)
+        on left: 34 35 36
+        on right: 29 31 33
+
+
+State 0
+
+    0 $accept: • programa $end
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+
+    programa             go to state 8
+    lista_instrucciones  go to state 9
+    instruccion          go to state 10
+    declaracion          go to state 11
+    asignacion           go to state 12
+    lectura              go to state 13
+    salida               go to state 14
+    condicional          go to state 15
+    ciclo_while          go to state 16
+    procedimiento        go to state 17
+
+
+State 1
+
+   12 asignacion: IDENTIFICADOR • IGUAL expresion FIN_INSTRUCCION
+
+    IGUAL  shift, and go to state 18
+
+
+State 2
+
+   11 declaracion: TIPO_DATO • IDENTIFICADOR FIN_INSTRUCCION
+
+    IDENTIFICADOR  shift, and go to state 19
+
+
+State 3
+
+   13 lectura: READ • PAREN_ABRE IDENTIFICADOR PAREN_CIERRA FIN_INSTRUCCION
+
+    PAREN_ABRE  shift, and go to state 20
+
+
+State 4
+
+   14 salida: OUT • PAREN_ABRE expresion PAREN_CIERRA FIN_INSTRUCCION
+
+    PAREN_ABRE  shift, and go to state 21
+
+
+State 5
+
+   16 condicional: IF • PAREN_ABRE condicion PAREN_CIERRA $@1 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    PAREN_ABRE  shift, and go to state 22
+
+
+State 6
+
+   19 ciclo_while: WHILE • $@2 PAREN_ABRE condicion PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    $default  reduce using rule 17 ($@2)
+
+    $@2  go to state 23
+
+
+State 7
+
+   21 procedimiento: PROCEDURE • IDENTIFICADOR $@4 PAREN_ABRE PAREN_CIERRA LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 24
+
+
+State 8
+
+    0 $accept: programa • $end
+
+    $end  shift, and go to state 25
+
+
+State 9
+
+    1 programa: lista_instrucciones •
+    2 lista_instrucciones: lista_instrucciones • instruccion
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+
+    $default  reduce using rule 1 (programa)
+
+    instruccion    go to state 26
+    declaracion    go to state 11
+    asignacion     go to state 12
+    lectura        go to state 13
+    salida         go to state 14
+    condicional    go to state 15
+    ciclo_while    go to state 16
+    procedimiento  go to state 17
+
+
+State 10
+
+    3 lista_instrucciones: instruccion •
+
+    $default  reduce using rule 3 (lista_instrucciones)
+
+
+State 11
+
+    4 instruccion: declaracion •
+
+    $default  reduce using rule 4 (instruccion)
+
+
+State 12
+
+    5 instruccion: asignacion •
+
+    $default  reduce using rule 5 (instruccion)
+
+
+State 13
+
+    6 instruccion: lectura •
+
+    $default  reduce using rule 6 (instruccion)
+
+
+State 14
+
+    7 instruccion: salida •
+
+    $default  reduce using rule 7 (instruccion)
+
+
+State 15
+
+    8 instruccion: condicional •
+
+    $default  reduce using rule 8 (instruccion)
+
+
+State 16
+
+    9 instruccion: ciclo_while •
+
+    $default  reduce using rule 9 (instruccion)
+
+
+State 17
+
+   10 instruccion: procedimiento •
+
+    $default  reduce using rule 10 (instruccion)
+
+
+State 18
+
+   12 asignacion: IDENTIFICADOR IGUAL • expresion FIN_INSTRUCCION
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    expresion  go to state 30
+    termino    go to state 31
+    factor     go to state 32
+
+
+State 19
+
+   11 declaracion: TIPO_DATO IDENTIFICADOR • FIN_INSTRUCCION
+
+    FIN_INSTRUCCION  shift, and go to state 33
+
+
+State 20
+
+   13 lectura: READ PAREN_ABRE • IDENTIFICADOR PAREN_CIERRA FIN_INSTRUCCION
+
+    IDENTIFICADOR  shift, and go to state 34
+
+
+State 21
+
+   14 salida: OUT PAREN_ABRE • expresion PAREN_CIERRA FIN_INSTRUCCION
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    expresion  go to state 35
+    termino    go to state 31
+    factor     go to state 32
+
+
+State 22
+
+   16 condicional: IF PAREN_ABRE • condicion PAREN_CIERRA $@1 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    condicion  go to state 36
+    expresion  go to state 37
+    termino    go to state 31
+    factor     go to state 32
+
+
+State 23
+
+   19 ciclo_while: WHILE $@2 • PAREN_ABRE condicion PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    PAREN_ABRE  shift, and go to state 38
+
+
+State 24
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR • $@4 PAREN_ABRE PAREN_CIERRA LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    $default  reduce using rule 20 ($@4)
+
+    $@4  go to state 39
+
+
+State 25
+
+    0 $accept: programa $end •
+
+    $default  accept
+
+
+State 26
+
+    2 lista_instrucciones: lista_instrucciones instruccion •
+
+    $default  reduce using rule 2 (lista_instrucciones)
+
+
+State 27
+
+   35 factor: IDENTIFICADOR •
+
+    $default  reduce using rule 35 (factor)
+
+
+State 28
+
+   34 factor: NUMERO •
+
+    $default  reduce using rule 34 (factor)
+
+
+State 29
+
+   36 factor: PAREN_ABRE • expresion PAREN_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    expresion  go to state 40
+    termino    go to state 31
+    factor     go to state 32
+
+
+State 30
+
+   12 asignacion: IDENTIFICADOR IGUAL expresion • FIN_INSTRUCCION
+   26 expresion: expresion • $@6 MAS termino
+   28          | expresion • $@7 MENOS termino
+
+    FIN_INSTRUCCION  shift, and go to state 41
+
+    MENOS     reduce using rule 27 ($@7)
+    $default  reduce using rule 25 ($@6)
+
+    $@6  go to state 42
+    $@7  go to state 43
+
+
+State 31
+
+   24 expresion: termino •
+   31 termino: termino • $@8 MULT factor
+   33        | termino • $@9 DIV factor
+
+    MULT      reduce using rule 30 ($@8)
+    DIV       reduce using rule 32 ($@9)
+    $default  reduce using rule 24 (expresion)
+
+    $@8  go to state 44
+    $@9  go to state 45
+
+
+State 32
+
+   29 termino: factor •
+
+    $default  reduce using rule 29 (termino)
+
+
+State 33
+
+   11 declaracion: TIPO_DATO IDENTIFICADOR FIN_INSTRUCCION •
+
+    $default  reduce using rule 11 (declaracion)
+
+
+State 34
+
+   13 lectura: READ PAREN_ABRE IDENTIFICADOR • PAREN_CIERRA FIN_INSTRUCCION
+
+    PAREN_CIERRA  shift, and go to state 46
+
+
+State 35
+
+   14 salida: OUT PAREN_ABRE expresion • PAREN_CIERRA FIN_INSTRUCCION
+   26 expresion: expresion • $@6 MAS termino
+   28          | expresion • $@7 MENOS termino
+
+    PAREN_CIERRA  shift, and go to state 47
+
+    MENOS     reduce using rule 27 ($@7)
+    $default  reduce using rule 25 ($@6)
+
+    $@6  go to state 42
+    $@7  go to state 43
+
+
+State 36
+
+   16 condicional: IF PAREN_ABRE condicion • PAREN_CIERRA $@1 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    PAREN_CIERRA  shift, and go to state 48
+
+
+State 37
+
+   23 condicion: expresion • $@5 COMPARADOR expresion
+   26 expresion: expresion • $@6 MAS termino
+   28          | expresion • $@7 MENOS termino
+
+    MAS       reduce using rule 25 ($@6)
+    MENOS     reduce using rule 27 ($@7)
+    $default  reduce using rule 22 ($@5)
+
+    $@5  go to state 49
+    $@6  go to state 42
+    $@7  go to state 43
+
+
+State 38
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE • condicion PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    condicion  go to state 50
+    expresion  go to state 37
+    termino    go to state 31
+    factor     go to state 32
+
+
+State 39
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 • PAREN_ABRE PAREN_CIERRA LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    PAREN_ABRE  shift, and go to state 51
+
+
+State 40
+
+   26 expresion: expresion • $@6 MAS termino
+   28          | expresion • $@7 MENOS termino
+   36 factor: PAREN_ABRE expresion • PAREN_CIERRA
+
+    PAREN_CIERRA  shift, and go to state 52
+
+    MENOS     reduce using rule 27 ($@7)
+    $default  reduce using rule 25 ($@6)
+
+    $@6  go to state 42
+    $@7  go to state 43
+
+
+State 41
+
+   12 asignacion: IDENTIFICADOR IGUAL expresion FIN_INSTRUCCION •
+
+    $default  reduce using rule 12 (asignacion)
+
+
+State 42
+
+   26 expresion: expresion $@6 • MAS termino
+
+    MAS  shift, and go to state 53
+
+
+State 43
+
+   28 expresion: expresion $@7 • MENOS termino
+
+    MENOS  shift, and go to state 54
+
+
+State 44
+
+   31 termino: termino $@8 • MULT factor
+
+    MULT  shift, and go to state 55
+
+
+State 45
+
+   33 termino: termino $@9 • DIV factor
+
+    DIV  shift, and go to state 56
+
+
+State 46
+
+   13 lectura: READ PAREN_ABRE IDENTIFICADOR PAREN_CIERRA • FIN_INSTRUCCION
+
+    FIN_INSTRUCCION  shift, and go to state 57
+
+
+State 47
+
+   14 salida: OUT PAREN_ABRE expresion PAREN_CIERRA • FIN_INSTRUCCION
+
+    FIN_INSTRUCCION  shift, and go to state 58
+
+
+State 48
+
+   16 condicional: IF PAREN_ABRE condicion PAREN_CIERRA • $@1 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    $default  reduce using rule 15 ($@1)
+
+    $@1  go to state 59
+
+
+State 49
+
+   23 condicion: expresion $@5 • COMPARADOR expresion
+
+    COMPARADOR  shift, and go to state 60
+
+
+State 50
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion • PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    PAREN_CIERRA  shift, and go to state 61
+
+
+State 51
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 PAREN_ABRE • PAREN_CIERRA LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    PAREN_CIERRA  shift, and go to state 62
+
+
+State 52
+
+   36 factor: PAREN_ABRE expresion PAREN_CIERRA •
+
+    $default  reduce using rule 36 (factor)
+
+
+State 53
+
+   26 expresion: expresion $@6 MAS • termino
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    termino  go to state 63
+    factor   go to state 32
+
+
+State 54
+
+   28 expresion: expresion $@7 MENOS • termino
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    termino  go to state 64
+    factor   go to state 32
+
+
+State 55
+
+   31 termino: termino $@8 MULT • factor
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    factor  go to state 65
+
+
+State 56
+
+   33 termino: termino $@9 DIV • factor
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    factor  go to state 66
+
+
+State 57
+
+   13 lectura: READ PAREN_ABRE IDENTIFICADOR PAREN_CIERRA FIN_INSTRUCCION •
+
+    $default  reduce using rule 13 (lectura)
+
+
+State 58
+
+   14 salida: OUT PAREN_ABRE expresion PAREN_CIERRA FIN_INSTRUCCION •
+
+    $default  reduce using rule 14 (salida)
+
+
+State 59
+
+   16 condicional: IF PAREN_ABRE condicion PAREN_CIERRA $@1 • LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    LLAVE_ABRE  shift, and go to state 67
+
+
+State 60
+
+   23 condicion: expresion $@5 COMPARADOR • expresion
+
+    IDENTIFICADOR  shift, and go to state 27
+    NUMERO         shift, and go to state 28
+    PAREN_ABRE     shift, and go to state 29
+
+    expresion  go to state 68
+    termino    go to state 31
+    factor     go to state 32
+
+
+State 61
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion PAREN_CIERRA • $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    $default  reduce using rule 18 ($@3)
+
+    $@3  go to state 69
+
+
+State 62
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 PAREN_ABRE PAREN_CIERRA • LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    LLAVE_ABRE  shift, and go to state 70
+
+
+State 63
+
+   26 expresion: expresion $@6 MAS termino •
+   31 termino: termino • $@8 MULT factor
+   33        | termino • $@9 DIV factor
+
+    MULT      reduce using rule 30 ($@8)
+    DIV       reduce using rule 32 ($@9)
+    $default  reduce using rule 26 (expresion)
+
+    $@8  go to state 44
+    $@9  go to state 45
+
+
+State 64
+
+   28 expresion: expresion $@7 MENOS termino •
+   31 termino: termino • $@8 MULT factor
+   33        | termino • $@9 DIV factor
+
+    MULT      reduce using rule 30 ($@8)
+    DIV       reduce using rule 32 ($@9)
+    $default  reduce using rule 28 (expresion)
+
+    $@8  go to state 44
+    $@9  go to state 45
+
+
+State 65
+
+   31 termino: termino $@8 MULT factor •
+
+    $default  reduce using rule 31 (termino)
+
+
+State 66
+
+   33 termino: termino $@9 DIV factor •
+
+    $default  reduce using rule 33 (termino)
+
+
+State 67
+
+   16 condicional: IF PAREN_ABRE condicion PAREN_CIERRA $@1 LLAVE_ABRE • lista_instrucciones LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+
+    lista_instrucciones  go to state 71
+    instruccion          go to state 10
+    declaracion          go to state 11
+    asignacion           go to state 12
+    lectura              go to state 13
+    salida               go to state 14
+    condicional          go to state 15
+    ciclo_while          go to state 16
+    procedimiento        go to state 17
+
+
+State 68
+
+   23 condicion: expresion $@5 COMPARADOR expresion •
+   26 expresion: expresion • $@6 MAS termino
+   28          | expresion • $@7 MENOS termino
+
+    MAS       reduce using rule 25 ($@6)
+    MENOS     reduce using rule 27 ($@7)
+    $default  reduce using rule 23 (condicion)
+
+    $@6  go to state 42
+    $@7  go to state 43
+
+
+State 69
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion PAREN_CIERRA $@3 • LLAVE_ABRE lista_instrucciones LLAVE_CIERRA
+
+    LLAVE_ABRE  shift, and go to state 72
+
+
+State 70
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 PAREN_ABRE PAREN_CIERRA LLAVE_ABRE • lista_instrucciones LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+
+    lista_instrucciones  go to state 73
+    instruccion          go to state 10
+    declaracion          go to state 11
+    asignacion           go to state 12
+    lectura              go to state 13
+    salida               go to state 14
+    condicional          go to state 15
+    ciclo_while          go to state 16
+    procedimiento        go to state 17
+
+
+State 71
+
+    2 lista_instrucciones: lista_instrucciones • instruccion
+   16 condicional: IF PAREN_ABRE condicion PAREN_CIERRA $@1 LLAVE_ABRE lista_instrucciones • LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+    LLAVE_CIERRA   shift, and go to state 74
+
+    instruccion    go to state 26
+    declaracion    go to state 11
+    asignacion     go to state 12
+    lectura        go to state 13
+    salida         go to state 14
+    condicional    go to state 15
+    ciclo_while    go to state 16
+    procedimiento  go to state 17
+
+
+State 72
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion PAREN_CIERRA $@3 LLAVE_ABRE • lista_instrucciones LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+
+    lista_instrucciones  go to state 75
+    instruccion          go to state 10
+    declaracion          go to state 11
+    asignacion           go to state 12
+    lectura              go to state 13
+    salida               go to state 14
+    condicional          go to state 15
+    ciclo_while          go to state 16
+    procedimiento        go to state 17
+
+
+State 73
+
+    2 lista_instrucciones: lista_instrucciones • instruccion
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 PAREN_ABRE PAREN_CIERRA LLAVE_ABRE lista_instrucciones • LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+    LLAVE_CIERRA   shift, and go to state 76
+
+    instruccion    go to state 26
+    declaracion    go to state 11
+    asignacion     go to state 12
+    lectura        go to state 13
+    salida         go to state 14
+    condicional    go to state 15
+    ciclo_while    go to state 16
+    procedimiento  go to state 17
+
+
+State 74
+
+   16 condicional: IF PAREN_ABRE condicion PAREN_CIERRA $@1 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA •
+
+    $default  reduce using rule 16 (condicional)
+
+
+State 75
+
+    2 lista_instrucciones: lista_instrucciones • instruccion
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones • LLAVE_CIERRA
+
+    IDENTIFICADOR  shift, and go to state 1
+    TIPO_DATO      shift, and go to state 2
+    READ           shift, and go to state 3
+    OUT            shift, and go to state 4
+    IF             shift, and go to state 5
+    WHILE          shift, and go to state 6
+    PROCEDURE      shift, and go to state 7
+    LLAVE_CIERRA   shift, and go to state 77
+
+    instruccion    go to state 26
+    declaracion    go to state 11
+    asignacion     go to state 12
+    lectura        go to state 13
+    salida         go to state 14
+    condicional    go to state 15
+    ciclo_while    go to state 16
+    procedimiento  go to state 17
+
+
+State 76
+
+   21 procedimiento: PROCEDURE IDENTIFICADOR $@4 PAREN_ABRE PAREN_CIERRA LLAVE_ABRE lista_instrucciones LLAVE_CIERRA •
+
+    $default  reduce using rule 21 (procedimiento)
+
+
+State 77
+
+   19 ciclo_while: WHILE $@2 PAREN_ABRE condicion PAREN_CIERRA $@3 LLAVE_ABRE lista_instrucciones LLAVE_CIERRA •
+
+    $default  reduce using rule 19 (ciclo_while)
