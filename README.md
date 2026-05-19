@@ -295,9 +295,9 @@ L4:
 
 ## 👤 Autor
 
-**Gael**  
+**Rodriguez Sanchez Andre Gael **  
 Proyecto académico — Compiladores  
-Universidad · [año]
+Instituto Tecnologico de Tijuana · [2026]
 
 ---
 
